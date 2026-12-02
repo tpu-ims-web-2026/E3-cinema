@@ -1,0 +1,385 @@
+/* Genel Sıfırlama ve Değişkenler */
+:root {
+    --bg-main: #0f1115;
+    --bg-card: #181b22;
+    --bg-input: #222630;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #e11d48;
+    --accent-hover: #be123c;
+    --border: #2e3440;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.main-content {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Header & Navigasyon (Flexbox) */
+.site-header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.main-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--text-main);
+}
+
+.main-nav a.nav-admin {
+    color: var(--warning);
+}
+
+.user-badge {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--bg-input);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+}
+
+/* Butonlar */
+.btn-primary, .btn-outline, .btn-danger, .btn-small {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-main) !important;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    border-color: var(--text-muted);
+}
+
+.btn-danger {
+    background-color: #991b1b;
+    color: #fff;
+}
+
+.btn-small {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+/* Kartlar ve Film Listesi (Flexbox) */
+.hero-box {
+    background: linear-gradient(135deg, #1e1b2e 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.movies-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.movie-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    width: calc(33.333% - 1rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background-color: var(--bg-input);
+}
+
+.movie-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.5rem;
+}
+
+.movie-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.movie-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Formlar ve Uyarı Kutuları */
+.form-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.alert {
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+}
+
+.alert-error {
+    background-color: rgba(225, 29, 72, 0.15);
+    border: 1px solid var(--accent);
+    color: #fda4af;
+}
+
+.alert-success {
+    background-color: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--success);
+    color: #6ee7b7;
+}
+
+/* Tablolar (Admin & Biletlerim) */
+.table-wrap {
+    overflow-x: auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+}
+
+/* Sinema Koltuk Haritası (Aşama 5 için) */
+.seat-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.auditorium {
+    flex: 2;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.screen-bar {
+    background: linear-gradient(to bottom, #64748b, transparent);
+    height: 24px;
+    border-radius: 50% 50% 0 0;
+    margin-bottom: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.seat-item input[type="checkbox"] {
+    display: none;
+}
+
+.seat-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 38px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px 6px 2px 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.seat-item input[type="checkbox"]:checked + .seat-box {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: #052e16;
+}
+
+.seat-box.occupied {
+    background-color: #450a0a;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+    cursor: not-allowed;
+}
+
+.booking-summary {
+    flex: 1;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Mobil Uyumluluk (@media) */
+@media (max-width: 768px) {
+    .header-flex, .hero-box, .seat-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .movie-card {
+        width: 100%;
+    }
+}
